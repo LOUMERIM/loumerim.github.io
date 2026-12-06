@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-magazine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Verification Notes on FaceOnLive: What Works</title>
+<meta name="description" content="One person's working notes on FaceOnLive: selfie and ID checks, liveness, face match, AML screening, and where manual review still matters.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="LOUMERIM">
+<link rel="canonical" href="https://loumerim.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Identity Verification Notes on FaceOnLive: What Works">
+<meta property="og:description" content="One person's working notes on FaceOnLive: selfie and ID checks, liveness, face match, AML screening, and where manual review still matters.">
+<meta property="og:url" content="https://loumerim.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://loumerim.github.io/#site", "name": "FaceOnLive notes", "url": "https://loumerim.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is FaceOnLive a face search engine?", "acceptedAnswer": {"@type": "Answer", "text": "No. It matches a selfie to the portrait on an ID document as part of identity verification. It is not meant for finding a stranger's face online."}}, {"@type": "Question", "name": "Does it remove the need for manual review?", "acceptedAnswer": {"@type": "Answer", "text": "Not completely. Old documents, glare, bad lighting and identical twins can all produce wrong or uncertain results, so a person should check those cases."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "One person's working notes on FaceOnLive: selfie and ID checks, liveness, face match, AML screening, and where manual review still matters.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>My notes on checking a selfie against an ID document</h1>
+<p class="lead">Anyone who signs up remotely can claim to be someone else, and a person on the other end cannot easily tell. These are my notes on FaceOnLive, which tries to settle that with a selfie, an ID document and a few automated checks. Note that it compares faces and documents; it is not a tool for searching the web for a face.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=LOUMERIM">See how I would test it</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness check meant to reject a photo of a photo or a screen replay</li><li>Manual review stays available for the cases a machine gets wrong</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">What it does, in plain terms</h2><p>The user takes a selfie and photographs an ID document. The system reads the document, checks it, and compares the selfie to the portrait printed on it.</p><p>AML, PEP and sanctions screening can run during the same onboarding flow. That saves a separate step, which is the main reason I looked at it.</p><ul><li>Selfie plus document capture</li><li>Document reading and checks</li><li>Face match against the document portrait</li><li>Sanctions and PEP screening</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s1">Liveness is the part I care about most</h2><p>A face match alone proves little if someone can hold up a printed photo or play a video on a phone. The liveness check is there to reject those attempts.</p><p>I would still test it myself with a printed photo and a screen replay before trusting it with real sign-ups.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Where it is likely to struggle</h2><p>Very old documents are a weak spot, because the layouts and print quality differ from current ones. Glare, cropped photos and poor lighting cause trouble too, and they are common on cheap phones.</p><p>Identical twins are the hard case for any face match. I would plan on a human looking at borderline results instead of treating the automated answer as final.</p><ul><li>Very old documents</li><li>Glare or cropped document photos</li><li>Poor lighting</li><li>Identical twins</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s3">Who would use something like this</h2><p>The usual buyers are fintech, crypto, marketplaces, gaming, telecom and HR teams that onboard people they never meet. It comes as an API or an SDK, so a developer can put it inside a web or mobile app.</p><p>If you only need to check a few people by hand each month, this is probably more than you need.</p></div></section><section class="block"><div class="wrap"><h2 id="s4">How I would compare it with the others</h2><p>The names that come up most often are Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me. I would not rank them from memory, since each changes its products often.</p><p>I would put the same set of bad photos through each one and compare a few things: which documents each accepts, how liveness is done, what the review tools look like, and what the pricing covers.</p><ul><li>Document types and countries covered</li><li>Liveness method and how it fails</li><li>Manual review tooling</li><li>AML screening included or extra</li><li>SDK quality for web and mobile</li></ul></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Is FaceOnLive a face search engine?</summary><p>No. It matches a selfie to the portrait on an ID document as part of identity verification. It is not meant for finding a stranger's face online.</p></details><details><summary>Does it remove the need for manual review?</summary><p>Not completely. Old documents, glare, bad lighting and identical twins can all produce wrong or uncertain results, so a person should check those cases.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by LOUMERIM. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-magazine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Works: Selfie, ID Check and Face Match Steps</title>
+<meta name="description" content="A step-by-step look at how FaceOnLive verifies identity: document capture, liveness, face match, AML screening, and where manual review still applies.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="LOUMERIM">
+<link rel="canonical" href="https://loumerim.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Works: Selfie, ID Check and Face Match Steps">
+<meta property="og:description" content="A step-by-step look at how FaceOnLive verifies identity: document capture, liveness, face match, AML screening, and where manual review still applies.">
+<meta property="og:url" content="https://loumerim.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://loumerim.github.io/#site", "name": "FaceOnLive notes", "url": "https://loumerim.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does FaceOnLive include AML and sanctions screening?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. AML, PEP and sanctions screening are part of the onboarding flow, after the document and face checks."}}, {"@type": "Question", "name": "What kinds of cases still need a person to review them?", "acceptedAnswer": {"@type": "Answer", "text": "Very old documents, glare or cropped photos, poor lighting and identical twins are the usual ones. These are the cases where an automated result may be unclear."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>How FaceOnLive Turns a Selfie and an ID Into a Verified Customer</h1>
+<p class="lead">FaceOnLive checks a person's ID document and a live selfie, then compares the two and screens the result. These notes follow one verification from start to finish, including the points where a human still looks at the case.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=LOUMERIM">Request a FaceOnLive demo</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Supports passports, national IDs, driver licences and residence permits</li><li>Liveness check rejects photos of photos and screen replays</li><li>Delivered as an API or SDK for web and mobile apps</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">What the document check looks at</a></li><li><a href="#s1">Why liveness comes before the match</a></li><li><a href="#s2">Where manual review still matters</a></li><li><a href="#s3">Comparing it with other providers</a></li></ol></nav><h2 id="s0">What the document check looks at</h2><p>The document step reads the printed details and the portrait from the photo the customer submits. It supports four document types: passport, national ID, driver licence and residence permit.</p><p>Photo quality matters a lot here. Glare, a cropped edge or poor lighting can make a good document unreadable, so a clear retake prompt saves a lot of rework.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Why liveness comes before the match</h2><p>A face match only proves two images look alike. It does not prove a real person is in front of the camera.</p><p>That is why the liveness check sits alongside the selfie. It is there to stop someone holding up a photo of a photo, or playing a video on another screen.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Where manual review still matters</h2><p>Some cases are hard for any automated check. Very old documents, damaged or poorly lit photos and identical twins can all produce a result that needs a person to look.</p><p>FaceOnLive keeps manual review in the loop for these cases instead of forcing a pass or fail. Your team should decide in advance who handles flagged cases and how quickly.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Comparing it with other providers</h2><p>Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me all cover parts of the same ground, so a feature list alone will not separate them. Compare the document types and countries you actually need, how liveness is done, what the review tooling looks like, and whether AML screening is included.</p><p>The best test is to run a sample of your own real customer submissions, including poor photos, through each provider you shortlist.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>Start the session in your app</h3><p>Your web or mobile app calls FaceOnLive through the API or SDK and opens a verification session for the new customer. The customer then sees the capture screens inside your own onboarding flow.</p></li><li><h3>Capture the ID document</h3><p>The customer photographs a passport, national ID, driver licence or residence permit. The document is read and checked, and a blurry, cropped or glare-covered shot is a common reason to ask for a retake.</p></li><li><h3>Take a live selfie</h3><p>The customer then takes a selfie with the camera. The liveness check looks for signs of a printed photo or a screen replay and rejects them.</p></li><li><h3>Match the face to the portrait</h3><p>FaceOnLive compares the selfie with the portrait printed on the document. If the two do not agree closely enough, the case is failed or sent to review.</p></li><li><h3>Screen the person, then decide</h3><p>The identity details go through AML, PEP and sanctions screening as part of onboarding. The result is returned to your system as approved, rejected or flagged for manual review.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does FaceOnLive include AML and sanctions screening?</summary><p>Yes. AML, PEP and sanctions screening are part of the onboarding flow, after the document and face checks.</p></details><details><summary>What kinds of cases still need a person to review them?</summary><p>Very old documents, glare or cropped photos, poor lighting and identical twins are the usual ones. These are the cases where an automated result may be unclear.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by LOUMERIM. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
